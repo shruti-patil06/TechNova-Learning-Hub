@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --bg: #F5F7FB;
+            --text: #111827;
+            --muted: #6B7280;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 36px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .title p {
+            color: var(--muted);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--primary);
+            border: 1px solid #C7D2FE;
+            background: #EEF2FF;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+        }
+
+        .profile-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #EEF2FF;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .name {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        .role {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .item {
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .label {
+            display: block;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            word-break: break-word;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="title">
+                <h1>Student Profile</h1>
+                <p>Your account and learning profile details.</p>
+            </div>
+            <a class="back-btn" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-head">
+                <div class="avatar">
+                    {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h2 class="name">{{ request.user.first_name|default:request.user.username }}</h2>
+                    <p class="role">Student</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="item">
+                    <span class="label">Username</span>
+                    <span class="value">{{ request.user.username }}</span>
+                </div>
+                <div class="item">
+                    <span class="label">Email</span>
+                    <span class="value">{{ request.user.email|default:"Not available" }}</span>
+                </div>
+                {% if profile %}
+                <div class="item">
+                    <span class="label">Age</span>
+                    <span class="value">{{ profile.age }}</span>
+                </div>
+                <div class="item">
+                    <span class="label">Education</span>
+                    <span class="value">{{ profile.education }}</span>
+                </div>
+                <div class="item">
+                    <span class="label">Interested Domain</span>
+                    <span class="value">{{ profile.interest }}</span>
+                </div>
+                <div class="item">
+                    <span class="label">Level</span>
+                    <span class="value">{{ profile.level|title }}</span>
+                </div>
+                {% else %}
+                <div class="item" style="grid-column: 1 / -1;">
+                    <span class="label">Learning profile</span>
+                    <span class="value">Not completed yet. <a href="{% url 'profile' %}">Complete your profile</a></span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

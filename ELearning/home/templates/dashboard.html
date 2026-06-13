@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | TechNova</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --primary-hover: #4338CA;
+            --dark: #111827;
+            --gray: #6B7280;
+            --light: #F5F7FB;
+            --white: #FFFFFF;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            display: flex;
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 270px;
+            height: 100vh;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: var(--gray);
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            color: var(--danger) !important;
+        }
+
+        .logout-btn:hover {
+            background: #FEF2F2 !important;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            margin-left: 270px;
+            padding: 35px;
+        }
+
+        .topbar {
+            margin-bottom: 35px;
+        }
+
+        .page-title h1 {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: var(--gray);
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* COURSES */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+            transition: 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 24px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .course-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .price-tag {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 22px;
+            text-align: center;
+            grid-column: 1 / -1;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .empty-state i {
+            font-size: 55px;
+            color: #D1D5DB;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+
+            .sidebar {
+                width: 100px;
+                padding: 25px 10px;
+            }
+
+            .logo,
+            .nav-links li a span {
+                display: none;
+            }
+
+            .nav-links li a {
+                justify-content: center;
+            }
+
+            .main-content {
+                margin-left: 100px;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> TechNova
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#" class="active">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_courses' %}">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>My Courses</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'certificate_page' %}">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificates</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'student_profile' %}">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Student Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'home' %}" class="logout-btn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <div class="page-title">
+                <h1>Student Dashboard</h1>
+                <p>Track your learning progress and explore new courses.</p>
+            </div>
+
+        </div>
+
+        <!-- COURSES -->
+
+        <h2 class="section-title">
+            <i class="fa-solid fa-star"></i>
+            Recommended For You
+        </h2>
+
+        <div class="course-grid">
+
+            {% if available_courses %}
+            {% for course in available_courses %}
+
+            <div class="course-card">
+
+                {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" class="course-img">
+                {% else %}
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" class="course-img">
+                {% endif %}
+
+                <div class="course-content">
+
+                    <h3 class="course-title">
+                        {{ course.title }}
+                    </h3>
+
+                    <p class="course-desc">
+                        {{ course.description|truncatewords:12 }}
+                    </p>
+
+                    <div class="price-tag">
+                        ₹{{ course.price }}
+                    </div>
+
+                    <form action="{% url 'buy_course' course.id %}">
+                        <button type="submit" class="btn">
+                            Buy Now
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-check-circle"></i>
+
+                <h3>You're All Caught Up!</h3>
+
+                <p>You have enrolled in all available courses.</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

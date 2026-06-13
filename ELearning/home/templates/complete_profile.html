@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Complete Your Profile</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <p style="padding:10px;border-radius:5px;font-size:14px;{% if message.tags == 'warning' %}background:#fff3cd;color:#856404;{% else %}background:#d4edda;color:#155724;{% endif %}">{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <!-- ✅ FIXED FORM -->
+        <form method="POST" action="{% url 'profile' %}">
+            {% csrf_token %}
+
+            <input type="number" name="age" placeholder="Enter Age" value="{{ profile.age|default:'' }}" required>
+
+            <select name="education" required>
+                <option value="">Select Education</option>
+                <option {% if profile and profile.education == "High School" %}selected{% endif %}>High School</option>
+                <option {% if profile and profile.education == "PUC" %}selected{% endif %}>PUC</option>
+                <option {% if profile and profile.education == "Graduate" %}selected{% endif %}>Graduate</option>
+                <option {% if profile and profile.education == "Post Graduate" %}selected{% endif %}>Post Graduate</option>
+            </select>
+
+            <!-- Domain -->
+            <select name="domain" required>
+                <option value="">Select Interested Domain</option>
+
+                <optgroup label="Programming & Development">
+                    <option>Web Development</option>
+                    <option>Frontend Development</option>
+                    <option>Backend Development</option>
+                    <option>Full Stack Development</option>
+                    <option>Mobile App Development</option>
+                </optgroup>
+
+                <optgroup label="Data & AI">
+                    <option>Data Science</option>
+                    <option>Machine Learning</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Deep Learning</option>
+                    <option>Data Analytics</option>
+                </optgroup>
+
+                <optgroup label="Cloud & DevOps">
+                    <option>Cloud Computing</option>
+                    <option>DevOps</option>
+                    <option>Docker & Kubernetes</option>
+                </optgroup>
+
+                <optgroup label="Cyber & Networking">
+                    <option>Cyber Security</option>
+                    <option>Ethical Hacking</option>
+                    <option>Networking</option>
+                </optgroup>
+
+                <optgroup label="Other Technologies">
+                    <option>Blockchain</option>
+                    <option>Game Development</option>
+                    <option>UI/UX Design</option>
+                    <option>IoT</option>
+                </optgroup>
+
+            </select>
+
+            <select name="level" required>
+                <option value="">Select Level</option>
+                <option {% if profile and profile.level == "Beginner" %}selected{% endif %}>Beginner</option>
+                <option {% if profile and profile.level == "Intermediate" %}selected{% endif %}>Intermediate</option>
+                <option {% if profile and profile.level == "Advanced" %}selected{% endif %}>Advanced</option>
+            </select>
+
+            <button type="submit">Save Profile</button>
+        </form>
+
+    </div>
+
+    {% if profile and profile.interest %}
+    <script>
+        const domainSelect = document.querySelector('select[name="domain"]');
+        if (domainSelect) {
+            domainSelect.value = "{{ profile.interest|escapejs }}";
+        }
+    </script>
+    {% endif %}
+</body>
+
+</html>

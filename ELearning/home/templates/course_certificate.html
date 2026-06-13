@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Certificate of Completion</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .certificate-container {
+            width: 800px;
+            height: 550px;
+            background: white;
+            padding: 40px;
+            position: relative;
+            border: 15px solid #1f3bc9;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .certificate-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid #1f3bc9;
+        }
+
+        .header {
+            margin-top: 30px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #1f3bc9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .sub-header {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #555;
+        }
+
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 60px;
+            color: #333;
+            margin: 30px 0;
+            border-bottom: 2px solid #ccc;
+            display: inline-block;
+            padding: 0 40px;
+        }
+
+        .course-details {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .course-title {
+            font-weight: bold;
+            color: #1f3bc9;
+            font-size: 24px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .signature-line {
+            border-top: 1px solid #777;
+            width: 200px;
+            padding-top: 5px;
+        }
+
+        .print-btn {
+            position: absolute;
+            top: -60px;
+            right: 0;
+            background: #1f3bc9;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .certificate-container {
+                border-width: 10px;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="position: relative;">
+        <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+        <div class="certificate-container">
+            <div class="header">Certificate of Completion</div>
+            <div class="sub-header">This is to certify that</div>
+
+            <div class="name">{{ user.first_name|default:user.username }}</div>
+
+            <div class="course-details">
+                has successfully completed the online course <br>
+                <span class="course-title">"{{ course.title }}"</span><br>
+                with a passing grade on the final assessment.
+            </div>
+
+            <div class="footer">
+                <div>
+                    <div class="signature-line">Date</div>
+                    <strong>{% now "F j, Y" %}</strong>
+                </div>
+                <div>
+                    <div class="signature-line">Instructor</div>
+                    <strong>{{ course.instructor.first_name|default:course.instructor.username }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

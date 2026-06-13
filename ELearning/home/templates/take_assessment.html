@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assessment: {{ course.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7fb; margin: 0; }
+        .navbar { background: #1f3bc9; color: white; padding: 20px; text-align: center; font-size: 22px; font-weight: bold; }
+        .container { width: 80%; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1f3bc9; }
+        .btn { display: inline-block; margin-top: 20px; background: #1f3bc9; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; border: none; cursor: pointer; font-size: 16px; }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        .assessment-box { padding: 40px; background: #f0f4ff; border-radius: 10px; margin-top: 20px; }
+        .question-block { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .question-text { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; }
+        .result-box { text-align: center; padding: 30px; border-radius: 10px; }
+        .pass { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .fail { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .error-msg { background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">Course Assessment</div>
+
+<div class="container">
+    <h2>{{ course.title }} - Assessment</h2>
+
+    {% if error %}
+        <div class="error-msg">
+            <p>{{ error }}</p>
+            <a href="{% url 'view_course' course.id %}" class="btn">Return to Course</a>
+        </div>
+    {% elif submitted %}
+        <div class="result-box {% if passed %}pass{% else %}fail{% endif %}">
+            <h3>Assessment Result</h3>
+            <p>You scored <strong>{{ score }}</strong> out of <strong>{{ total }}</strong>.</p>
+            {% if passed %}
+                <p>Congratulations! You passed the assessment.</p>
+                <a href="{% url 'certificate' course.id %}" class="btn btn-success">Download Certificate</a>
+                <a href="{% url 'dashboard' %}" class="btn">Go to Dashboard</a>
+            {% else %}
+                <p>You need at least 5 correct answers to pass. Please try again.</p>
+                <a href="{% url 'take_assessment' course.id %}" class="btn btn-danger">Retake Assessment</a>
+                <a href="{% url 'view_course' course.id %}" class="btn">Review Course</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="assessment-box">
+            <form method="POST">
+                {% csrf_token %}
+                {% for q in questions %}
+                <div class="question-block">
+                    <div class="question-text">{{ forloop.counter }}. {{ q.text }}</div>
+                    <div class="options">
+                        <label><input type="radio" name="q_{{ q.id }}" value="1" required> {{ q.option1 }}</label>
+                        <label><input type="radio" name="q_{{ q.id }}" value="2"> {{ q.option2 }}</label>
+                        <label><input type="radio" name="q_{{ q.id }}" value="3"> {{ q.option3 }}</label>
+                        <label><input type="radio" name="q_{{ q.id }}" value="4"> {{ q.option4 }}</label>
+                    </div>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn">Submit Assessment</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --dark: #111827;
+            --muted: #6B7280;
+            --bg: #F5F7FB;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 20%, #E0E7FF 0%, transparent 35%),
+                        radial-gradient(circle at 80% 85%, #EDE9FE 0%, transparent 40%),
+                        var(--bg);
+            color: var(--dark);
+            display: grid;
+            place-items: center;
+            padding: 12px;
+        }
+
+        .shell {
+            width: min(980px, 96vw);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(17, 24, 39, 0.1);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            max-height: calc(100vh - 24px);
+        }
+
+        .left {
+            background: linear-gradient(140deg, #4F46E5 0%, #6366F1 100%);
+            color: #fff;
+            padding: 42px 34px;
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: 0.4px;
+        }
+
+        .left h1 {
+            font-size: clamp(34px, 4vw, 50px);
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .left p {
+            color: #E0E7FF;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+            max-width: 520px;
+        }
+
+        .highlights {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .highlight strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .highlight span {
+            font-size: 12px;
+            color: #E0E7FF;
+        }
+
+        .right {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .right p {
+            color: var(--muted);
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .role-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .role-card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s ease;
+            background: #FAFAFF;
+        }
+
+        .role-card:hover {
+            border-color: #C7D2FE;
+            background: #EEF2FF;
+            transform: translateY(-2px);
+        }
+
+        .role-card h3 {
+            margin-bottom: 6px;
+            color: var(--dark);
+            font-size: 19px;
+        }
+
+        .role-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .btn-wrap {
+            margin-top: 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background: #EEF2FF;
+            color: var(--primary);
+            border: 1px solid #C7D2FE;
+        }
+
+        .btn-outline:hover {
+            background: #E0E7FF;
+        }
+
+        .foot-note {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 920px) {
+            .shell {
+                grid-template-columns: 1fr;
+                max-height: none;
+            }
+
+            .left,
+            .right {
+                padding: 30px 22px;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <section class="left">
+            <div class="brand">TechNova</div>
+            <h1>Build skills. Grow careers. Teach with impact.</h1>
+            <p>TechNova is a modern learning platform where students gain practical skills and instructors deliver structured, high-quality courses.</p>
+            <p>Choose your role and continue to your dedicated learning or teaching experience.</p>
+
+            <div class="highlights">
+                <div class="highlight">
+                    <strong>24/7</strong>
+                    <span>Learning Access</span>
+                </div>
+                <div class="highlight">
+                    <strong>100%</strong>
+                    <span>Self-Paced</span>
+                </div>
+                <div class="highlight">
+                    <strong>Pro</strong>
+                    <span>Course Quality</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="right">
+            <h2>Select Your Role</h2>
+            <p>Use student mode to explore and enroll in courses, or teacher mode to manage and publish course content.</p>
+
+            <div class="role-grid">
+                <a class="role-card" href="{% url 'landing' %}">
+                    <h3>Student</h3>
+                    <p>Explore courses, track progress, complete assessments, and earn certificates.</p>
+                </a>
+                <a class="role-card" href="{% url 'admin_landing' %}">
+                    <h3>Teacher / Admin</h3>
+                    <p>Create courses, upload videos, and manage the learning content professionally.</p>
+                </a>
+            </div>
+
+            <div class="btn-wrap">
+                <a href="{% url 'landing' %}" class="btn btn-primary">Continue as Student</a>
+                <a href="{% url 'admin_landing' %}" class="btn btn-outline">Continue as Teacher</a>
+            </div>
+
+            <p class="foot-note">Trusted digital learning experience for students and educators.</p>
+        </section>
+    </main>
+</body>
+
+</html>

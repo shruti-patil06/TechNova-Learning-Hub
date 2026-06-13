@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.title }}</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f7fb;
+            margin:0;
+        }
+
+        .navbar{
+            background:#1f3bc9;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:80%;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        video{
+            width:100%;
+            max-height:500px;
+            border-radius:10px;
+            background: #000;
+        }
+
+        h2{
+            color:#1f3bc9;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            background:#1f3bc9;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:8px;
+        }
+        
+        .assessment-btn {
+            display:inline-block;
+            margin-top:20px;
+            background:#28a745;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    Course Player
+</div>
+
+<div class="container">
+    <h2>{{ course.title }}</h2>
+    <p>{{ course.description }}</p>
+
+    <h3>Progress: {{ progress }}%</h3>
+    <hr>
+
+    {% for video in videos %}
+        <h4>{{ video.title }}</h4>
+        <video controls onended="markComplete({{ video.id }})">
+            <source src="{{ video.video_file.url }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <br><br>
+    {% empty %}
+        <p>No videos available for this course.</p>
+    {% endfor %}
+
+    <br>
+    {% if progress == 100 %}
+        <a href="{% url 'take_assessment' course.id %}" class="assessment-btn">
+            Take Assessment
+        </a>
+    {% else %}
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            Back to Dashboard
+        </a>
+    {% endif %}
+</div>
+
+<script>
+function markComplete(videoId){
+    fetch(`/mark-video-complete/${videoId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json'
+        }
+    }).then(() => {
+        // reload page to update progress
+        location.reload();
+    }).catch(error => console.error("Error marking video as complete:", error));
+}
+</script>
+
+</body>
+</html>

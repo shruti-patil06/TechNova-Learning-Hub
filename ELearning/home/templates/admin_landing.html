@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Admin Access</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #312e81;
+    --primary-deep: #1e1b4b;
+    --light-bg: #f4f6ff;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #dbe4ff 0%, var(--light-bg) 38%, #eef2ff 100%);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(140deg, var(--primary-deep), var(--primary-dark));
+    padding: 16px 40px;
+    color: #fff;
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links li a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.nav-links li a:hover {
+    color: #fff;
+}
+
+.admin-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.hero {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 42px 16px 20px;
+}
+
+.hero-box {
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 36px;
+    text-align: center;
+}
+
+.hero-box h1 {
+    color: var(--primary-dark);
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.hero-box p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.login-btn {
+    background: var(--primary);
+    color: #fff;
+}
+
+.login-btn:hover {
+    background: #4338ca;
+}
+
+.signup-btn {
+    background: #eef2ff;
+    color: var(--primary-dark);
+    border: 1px solid #c7d2fe;
+}
+
+.signup-btn:hover {
+    background: #e0e7ff;
+}
+
+.info {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 34px;
+    padding: 0 20px;
+}
+
+.info h2 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+footer {
+    background: var(--primary-deep);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 14px;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .nav-links {
+        display: none;
+    }
+
+    header {
+        padding: 14px 16px;
+    }
+
+    .hero-box {
+        padding: 28px 20px;
+    }
+
+    .hero-box h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> TechNova Admin</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">System Status</a></li>
+            <li><a href="#">Admin Guide</a></li>
+        </ul>
+
+        <div class="admin-badge">
+            <i class="fa-solid fa-lock"></i> Admin Panel
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-box">
+        <h1>Admin Access Portal</h1>
+        <p>Restricted area for administrators to manage platform content and operations.</p>
+
+        <!-- ADMIN AUTH LINKS -->
+        <a href="{% url 'admin_login' %}" class="btn login-btn">Admin Login</a>
+        <a href="{% url 'admin_signup' %}" class="btn signup-btn">Create Admin Account</a>
+    </div>
+</section>
+
+<!-- INFO -->
+<section class="info">
+    <h2>Authorized Access Only</h2>
+    <p>
+        This section is strictly for administrators responsible for managing courses,
+        uploading videos, and maintaining the system securely.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 TechNova Admin Panel</p>
+</footer>
+
+</body>
+</html>

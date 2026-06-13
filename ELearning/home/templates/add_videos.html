@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Course: {{ course.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7ff; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1f3bc9; }
+        .section { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #ddd; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn { background: #1f3bc9; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #152c96; }
+        .btn-secondary { background: #28a745; }
+        .btn-secondary:hover { background: #218838; }
+        .question-block { background: #f9f9f9; padding: 15px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #eee; }
+        .error-msg { color: red; font-size: 14px; margin-top: 5px; display: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Manage Course: {{ course.title }}</h2>
+    <a href="{% url 'admin_dashboard' %}" class="btn">Back to Dashboard</a>
+    
+    <!-- Messages -->
+    {% if messages %}
+        <div id="message-container">
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" style="padding: 15px; margin-top: 20px; border-radius: 5px; font-weight: bold; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(function() {
+                var msgContainer = document.getElementById('message-container');
+                if (msgContainer) {
+                    msgContainer.style.display = 'none';
+                }
+            }, 20000); // 20 seconds
+        </script>
+    {% endif %}
+    
+    <!-- List existing videos -->
+    {% if course.videos.all %}
+    <div class="section" style="margin-top: 30px;">
+        <h3>Uploaded Videos</h3>
+        <table>
+            <tr><th>Video Title</th><th>File</th></tr>
+            {% for video in course.videos.all %}
+            <tr>
+                <td>{{ video.title }}</td>
+                <td><a href="{{ video.video_file.url }}" target="_blank">View Video</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+    <form id="combined-form" method="POST" action="{% url 'add_videos' course.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="total_questions" id="total_questions" value="10">
+        
+        <div class="section" style="margin-top: 30px;">
+            <h3>1. Upload Video</h3>
+            <div class="form-group">
+                <label>Video Title</label>
+                <input type="text" name="title" required>
+            </div>
+            <div class="form-group">
+                <label>Video File</label>
+                <input type="file" name="video" accept="video/*" required>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>2. Upload Assessment Questions (Min 10, Max 20)</h3>
+            
+            {% if course.questions.all %}
+                <p><strong>Note: {{ course.questions.count }} questions are already uploaded. Submitting this form will replace them.</strong></p>
+            {% endif %}
+            
+            <div id="questions-container">
+                <!-- Javascript will populate 10 questions here initially -->
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <button type="button" id="add-question-btn" class="btn btn-secondary">Add Another Question</button>
+                <button type="button" id="remove-question-btn" class="btn" style="background: #dc3545; display: none;">Remove Last Question</button>
+            </div>
+
+            <p class="error-msg" id="validation-msg">You must have between 10 and 20 questions.</p>
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <button type="submit" class="btn" style="font-size: 18px; padding: 15px 30px;">Save Assessment and Upload Videos</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const minQ = 10;
+    const maxQ = 20;
+    let currentQ = 10;
+    
+    const container = document.getElementById('questions-container');
+    const totalQInput = document.getElementById('total_questions');
+    const addBtn = document.getElementById('add-question-btn');
+    const removeBtn = document.getElementById('remove-question-btn');
+    
+    function createQuestionBlock(num) {
+        const div = document.createElement('div');
+        div.className = 'question-block';
+        div.id = `qblock_${num}`;
+        div.innerHTML = `
+            <h4>Question ${num}</h4>
+            <div class="form-group">
+                <label>Question Text</label>
+                <input type="text" name="q${num}_text" required>
+            </div>
+            <div class="form-group">
+                <label>Option 1</label>
+                <input type="text" name="q${num}_opt1" required>
+            </div>
+            <div class="form-group">
+                <label>Option 2</label>
+                <input type="text" name="q${num}_opt2" required>
+            </div>
+            <div class="form-group">
+                <label>Option 3</label>
+                <input type="text" name="q${num}_opt3" required>
+            </div>
+            <div class="form-group">
+                <label>Option 4</label>
+                <input type="text" name="q${num}_opt4" required>
+            </div>
+            <div class="form-group">
+                <label>Correct Option (1-4)</label>
+                <select name="q${num}_correct" required>
+                    <option value="1">Option 1</option>
+                    <option value="2">Option 2</option>
+                    <option value="3">Option 3</option>
+                    <option value="4">Option 4</option>
+                </select>
+            </div>
+        `;
+        return div;
+    }
+
+    // Initialize with 10 questions
+    for(let i=1; i<=10; i++){
+        container.appendChild(createQuestionBlock(i));
+    }
+
+    function updateButtons() {
+        if(currentQ >= maxQ) {
+            addBtn.style.display = 'none';
+        } else {
+            addBtn.style.display = 'inline-block';
+        }
+        
+        if(currentQ <= minQ) {
+            removeBtn.style.display = 'none';
+        } else {
+            removeBtn.style.display = 'inline-block';
+        }
+        totalQInput.value = currentQ;
+    }
+
+    addBtn.addEventListener('click', () => {
+        if(currentQ < maxQ) {
+            currentQ++;
+            container.appendChild(createQuestionBlock(currentQ));
+            updateButtons();
+        }
+    });
+
+    removeBtn.addEventListener('click', () => {
+        if(currentQ > minQ) {
+            const block = document.getElementById(`qblock_${currentQ}`);
+            container.removeChild(block);
+            currentQ--;
+            updateButtons();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign Up | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #312E81;
+            --primary-hover: #1E1B4B;
+            --bg: #F3F4F6;
+            --text: #111827;
+            --muted: #6B7280;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+            --danger: #B91C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 15% 20%, #E0E7FF 0%, transparent 35%),
+                        radial-gradient(circle at 78% 82%, #DDD6FE 0%, transparent 40%),
+                        var(--bg);
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .auth-shell {
+            width: min(920px, 100%);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(17, 24, 39, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .intro {
+            background: linear-gradient(150deg, #312E81, #4338CA);
+            color: #fff;
+            padding: 46px 36px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #EDE9FE;
+            margin-bottom: 18px;
+        }
+
+        .intro ul {
+            list-style: none;
+        }
+
+        .intro li {
+            margin-bottom: 8px;
+            color: #E9D5FF;
+        }
+
+        .form-panel {
+            padding: 40px 34px;
+        }
+
+        .form-panel h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #FEF2F2;
+            color: var(--danger);
+            border: 1px solid #FECACA;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .input-group input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 13px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #A5B4FC;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .divider {
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            color: #9CA3AF;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #E5E7EB;
+            flex: 1;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .icon-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .icon-btn img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .link-row {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .link-row a {
+            text-decoration: none;
+            color: #4338CA;
+            font-weight: 600;
+        }
+
+        @media (max-width: 860px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-shell">
+        <aside class="intro">
+            <h2>TechNova Admin</h2>
+            <p>Create an authorized admin account to manage and publish learning content.</p>
+            <ul>
+                <li>- Create and update course catalog</li>
+                <li>- Manage videos and assessments</li>
+                <li>- Operate platform securely</li>
+            </ul>
+        </aside>
+
+        <section class="form-panel">
+            <h3>Admin Sign Up</h3>
+            <p class="sub">Register with your admin details.</p>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <label>Admin Name</label>
+                    <input type="text" name="name" placeholder="Enter admin name" required>
+                </div>
+                <div class="input-group">
+                    <label>Admin Email</label>
+                    <input type="email" name="email" placeholder="Enter admin email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Create secure password" required>
+                </div>
+                <button type="submit" class="btn">Register as Admin</button>
+            </form>
+
+            <div class="divider">Sign up with Google</div>
+            <div class="social-icons">
+                <a href="{% url 'social:begin' 'google-oauth2' %}" class="icon-btn">
+                    <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google">
+                </a>
+            </div>
+
+            <p class="link-row">Already an admin? <a href="{% url 'admin_login' %}">Login here</a></p>
+        </section>
+    </div>
+</body>
+
+</html>

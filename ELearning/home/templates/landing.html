@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Learning Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --dark: #111827;
+            --muted: #6B7280;
+            --bg: #F5F7FB;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --success: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .navbar {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .btn-light {
+            background: #EEF2FF;
+            color: var(--primary);
+            border-color: #C7D2FE;
+        }
+
+        .btn-light:hover {
+            background: #E0E7FF;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .hero {
+            padding: 72px 0 56px;
+        }
+
+        .hero-wrap {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 34px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat strong {
+            color: var(--primary);
+            font-size: 21px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .hero-card {
+            background: linear-gradient(140deg, #4F46E5, #6366F1);
+            border-radius: 24px;
+            padding: 28px;
+            color: var(--white);
+            box-shadow: 0 16px 36px rgba(79, 70, 229, 0.25);
+        }
+
+        .hero-card h3 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            margin-bottom: 16px;
+            color: #E0E7FF;
+            font-size: 15px;
+        }
+
+        .hero-card ul {
+            list-style: none;
+        }
+
+        .hero-card li {
+            margin-bottom: 9px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .hero-card i {
+            color: #A7F3D0;
+        }
+
+        section {
+            padding: 54px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 28px;
+        }
+
+        .section-head h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .feature-card i {
+            color: var(--primary);
+        }
+
+        .courses {
+            background: #EEF2FF;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 20px rgba(17, 24, 39, 0.05);
+        }
+
+        .course-thumb {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .course-content {
+            padding: 16px;
+        }
+
+        .course-content h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .course-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .course-meta .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .course-meta .by {
+            color: var(--muted);
+        }
+
+        .empty-state {
+            background: var(--white);
+            border: 1px dashed #C7D2FE;
+            border-radius: 14px;
+            padding: 35px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .about-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .about-box h3 {
+            margin-bottom: 8px;
+        }
+
+        .about-box ul {
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .about-box li {
+            margin-bottom: 6px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #111827;
+            color: #D1D5DB;
+            text-align: center;
+            padding: 16px 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 980px) {
+            .hero-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+
+            .navbar {
+                min-height: auto;
+                padding: 12px 0;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container navbar">
+            <a class="logo" href="{% url 'landing' %}">TechNova</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="{% url 'login' %}" class="btn btn-light">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-wrap">
+            <div>
+                <h1>Learn job-ready skills with expert-led online courses.</h1>
+                <p>Build your knowledge with structured lessons, recorded videos, assessments, and certificates - all in one modern learning platform.</p>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Start Learning</a>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>{{ popular_courses|length }}</strong>
+                        <span>Popular Courses</span>
+                    </div>
+                    <div class="stat">
+                        <strong>100%</strong>
+                        <span>Self-Paced</span>
+                    </div>
+                    <div class="stat">
+                        <strong>24/7</strong>
+                        <span>Learning Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h3>Why students choose TechNova</h3>
+                <p>Focused learning paths to help you grow from beginner to confident professional.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Instructor uploaded courses</li>
+                    <li><i class="fa-solid fa-circle-check"></i> In-course progress tracking</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Assessment and certifications</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Clean and simple learner dashboard</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-head">
+                <h2>Platform Highlights</h2>
+                <p>Everything needed for a smooth and professional online learning experience.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card"><i class="fa-solid fa-video"></i> Recorded Video Lectures</div>
+                <div class="feature-card"><i class="fa-solid fa-graduation-cap"></i> Structured Learning Paths</div>
+                <div class="feature-card"><i class="fa-solid fa-chart-line"></i> Progress Tracking</div>
+                <div class="feature-card"><i class="fa-solid fa-file-circle-check"></i> Assessments and Scores</div>
+                <div class="feature-card"><i class="fa-solid fa-certificate"></i> Course Certificates</div>
+                <div class="feature-card"><i class="fa-solid fa-headset"></i> Learner Support</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses">
+        <div class="container">
+            <div class="section-head">
+                <h2>Our Popular Courses</h2>
+                <p>These courses are pulled directly from admin uploads.</p>
+            </div>
+
+            {% if popular_courses %}
+            <div class="course-grid">
+                {% for course in popular_courses %}
+                <div class="course-card">
+                    {% if course.thumbnail %}
+                    <img class="course-thumb" src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                    {% else %}
+                    <img class="course-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Course thumbnail">
+                    {% endif %}
+                    <div class="course-content">
+                        <h3>{{ course.title }}</h3>
+                        <p>{{ course.description|truncatewords:15 }}</p>
+                        <div class="course-meta">
+                            <span class="by">By {{ course.instructor.first_name|default:course.instructor.username }}</span>
+                            <span class="price">₹{{ course.price }}</span>
+                        </div>
+                        <a href="{% url 'login' %}" class="btn btn-primary">Enroll Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                No courses uploaded yet. Please check back soon.
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-head">
+                <h2>About TechNova</h2>
+                <p>TechNova is built to make quality online education easy to access and easy to complete.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-box">
+                    <h3>Our Mission</h3>
+                    <p>Deliver practical, accessible, and high-quality learning experiences with modern technology and guided instruction.</p>
+                </div>
+                <div class="about-box">
+                    <h3>What We Provide</h3>
+                    <ul>
+                        <li>Expert-led online courses</li>
+                        <li>Recorded lectures and assessments</li>
+                        <li>Instant digital certificates</li>
+                        <li>Secure and simple enrollment flow</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-head">
+                <h2>Contact Us</h2>
+                <p>Need support or have a question? Reach out anytime.</p>
+            </div>
+            <p>Email: technova.learninghub@gmail.com</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 TechNova - Learning Hub. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

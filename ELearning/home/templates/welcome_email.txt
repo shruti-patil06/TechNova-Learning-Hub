@@ -1,0 +1,10 @@
+Hi {{ name }},
+
+Welcome to {{ site_name }}! Your account has been created successfully.
+
+You can now log in with your email ({{ email }}) and start exploring courses on our platform.
+
+Complete your profile after signing in to get personalized course recommendations.
+
+Thanks,
+The {{ site_name }} Team

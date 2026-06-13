@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --success: #10B981;
+            --bg: #F5F7FB;
+            --text: #111827;
+            --muted: #6B7280;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 36px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .title p {
+            color: var(--muted);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--primary);
+            border: 1px solid #C7D2FE;
+            background: #EEF2FF;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+        }
+
+        .thumb {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 18px;
+        }
+
+        .course {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            min-height: 45px;
+        }
+
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            height: 9px;
+            background: #E5E7EB;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--success);
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .empty {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 42px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #D1D5DB;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="title">
+                <h1>My Courses</h1>
+                <p>Courses you purchased and your current progress.</p>
+            </div>
+            <a class="back-btn" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        {% if enrolled_courses %}
+        <div class="grid">
+            {% for item in enrolled_courses %}
+            <div class="card">
+                {% if item.course.thumbnail %}
+                <img class="thumb" src="{{ item.course.thumbnail.url }}" alt="{{ item.course.title }}">
+                {% else %}
+                <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Course thumbnail">
+                {% endif %}
+
+                <div class="content">
+                    <h3 class="course">{{ item.course.title }}</h3>
+                    <p class="desc">{{ item.course.description|truncatewords:16 }}</p>
+
+                    <div class="progress-head">
+                        <span>Progress</span>
+                        <span>{{ item.progress }}%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: {{ item.progress }}%;"></div>
+                    </div>
+
+                    <a href="{% url 'view_course' item.course.id %}">
+                        <button class="btn">
+                            {% if item.progress == 0 %}
+                            Start Course
+                            {% elif item.progress == 100 %}
+                            Review Course
+                            {% else %}
+                            Continue Course
+                            {% endif %}
+                        </button>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>No Courses Purchased Yet</h3>
+            <p>Buy courses from the dashboard and start learning.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

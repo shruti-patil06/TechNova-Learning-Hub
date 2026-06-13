@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #312E81;
+            --primary-hover: #1E1B4B;
+            --bg: #F3F4F6;
+            --text: #111827;
+            --muted: #6B7280;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+            --danger: #B91C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 15% 20%, #E0E7FF 0%, transparent 35%),
+                        radial-gradient(circle at 78% 82%, #DDD6FE 0%, transparent 40%),
+                        var(--bg);
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .auth-shell {
+            width: min(920px, 100%);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(17, 24, 39, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .intro {
+            background: linear-gradient(150deg, #312E81, #4338CA);
+            color: #fff;
+            padding: 46px 36px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #EDE9FE;
+            margin-bottom: 18px;
+        }
+
+        .intro ul {
+            list-style: none;
+        }
+
+        .intro li {
+            margin-bottom: 8px;
+            color: #E9D5FF;
+        }
+
+        .form-panel {
+            padding: 40px 34px;
+        }
+
+        .form-panel h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #FEF2F2;
+            color: var(--danger);
+            border: 1px solid #FECACA;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 13px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #A5B4FC;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .extra-links {
+            margin-top: 14px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .extra-links a {
+            text-decoration: none;
+            color: #4338CA;
+            font-weight: 600;
+        }
+
+        @media (max-width: 860px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-shell">
+        <aside class="intro">
+            <h2>TechNova Admin</h2>
+            <p>Sign in to manage courses and platform content securely.</p>
+            <ul>
+                <li>- Upload and manage course catalog</li>
+                <li>- Add videos and assessments</li>
+                <li>- Maintain learning experience quality</li>
+            </ul>
+        </aside>
+
+        <section class="form-panel">
+            <h3>Admin Login</h3>
+            <p class="sub">Enter your admin credentials to continue.</p>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="Enter admin email" required>
+                </div>
+                <div class="form-group">
+                    <label style="display:flex;justify-content:space-between;align-items:center;">
+                        Password
+                        <a href="{% url 'password_reset' %}" style="font-size:13px;font-weight:500;color:#4338ca;text-decoration:none;">Forgot password?</a>
+                    </label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <div class="extra-links">
+                <p>Do not have an admin account? <a href="{% url 'admin_signup' %}">Create Admin Account</a></p>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

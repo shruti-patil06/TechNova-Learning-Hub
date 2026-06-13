@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --success: #16A34A;
+            --bg: #F5F7FB;
+            --text: #111827;
+            --muted: #6B7280;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 36px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .title p {
+            color: var(--muted);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--primary);
+            border: 1px solid #C7D2FE;
+            background: #EEF2FF;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ECFDF3;
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 999px;
+            padding: 7px 11px;
+            margin-bottom: 12px;
+        }
+
+        .course {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .score {
+            display: inline-block;
+            color: var(--primary);
+            background: #EEF2FF;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .empty {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 42px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #D1D5DB;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="title">
+                <h1>My Certificates</h1>
+                <p>All certificates earned after passing assessments.</p>
+            </div>
+            <a class="back-btn" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        {% if earned_certificates %}
+        <div class="grid">
+            {% for result in earned_certificates %}
+            <div class="card">
+                <span class="badge">Earned</span>
+                <h3 class="course">{{ result.course.title }}</h3>
+                <p class="meta">Assessment completed successfully.</p>
+                <span class="score">Score: {{ result.score }}</span><br>
+                <a class="btn" href="{% url 'certificate' result.course.id %}">
+                    View Certificate
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <i class="fa-solid fa-certificate"></i>
+            <h3>No Certificates Yet</h3>
+            <p>Complete and pass course assessments to unlock certificates.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
